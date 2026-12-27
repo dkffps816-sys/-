@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>심해 낚시 봇 — 가이드</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <span class="badge">Discord Fishing Bot Guide</span>
+      <h1>🎣 심해 낚시 봇 가이드</h1>
+      <p class="subtitle">
+        235종 물고기, 7개 등급 확률·가격, 25강 낚싯대 강화(파괴 없음), 상점 미끼, 잠금·도감·랭킹 시스템을 한곳에서 확인하세요.
+      </p>
+      <nav class="nav">
+        <a href="#commands">명령어</a>
+        <a href="#grades">등급 · 확률</a>
+        <a href="#rod">25강 강화</a>
+        <a href="#shop">상점 · 팁</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="commands" class="section">
+      <div class="section-head">
+        <h2>명령어 모음</h2>
+        <input id="cmdSearch" type="search" placeholder="명령어 또는 기능 검색 (예: 잠금, 판매, 강화)" />
+      </div>
+      <div id="commandGrid" class="grid"></div>
+    </section>
+
+    <section id="grades" class="section">
+      <div class="section-head">
+        <h2>등급별 확률 및 판매가</h2>
+        <div id="gradeFilters" class="chips"></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>등급</th>
+              <th>종 수</th>
+              <th>기본 확률</th>
+              <th>판매가 범위</th>
+              <th>크기 범위</th>
+            </tr>
+          </thead>
+          <tbody id="gradeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rod" class="section">
+      <h2>낚싯대 25강 강화표 (비용 50% 절감 · 파괴 없음)</h2>
+      <p class="hint">
+        포획 수량: 0~4강 1마리 · 5~10강 2마리 · 11~20강 3마리 · 21~24강 5마리 · 25강 10마리
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구간</th>
+              <th>성공률</th>
+              <th>하강률</th>
+              <th>1회 비용(절감 후)</th>
+              <th>보너스 효과</th>
+            </tr>
+          </thead>
+          <tbody id="rodTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="shop" class="section two-col">
+      <div class="card">
+        <h3>🛒 상점 미끼</h3>
+        <ul id="baitList" class="list"></ul>
+      </div>
+      <div class="card">
+        <h3>💡 서버 운영 팁</h3>
+        <ul class="list">
+          <li><strong>잠금 활용:</strong> <code>/잠금</code>으로 전설·고대·환상 등급을 잠그면 <code>/판매 전체</code> 실수를 막을 수 있습니다.</li>
+          <li><strong>도감 확인:</strong> <code>/도감</code>은 등급별 %를, <code>/도감 등급:전설</code>은 개별 목록을 보여줍니다.</li>
+          <li><strong>공지 채널:</strong> <code>.env</code>에 <code>ANNOUNCE_CHANNEL_ID</code>를 넣으면 대박 포획과 15·20·25강 성공이 공지됩니다.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>심해 낚시 봇 설명 페이지</span>
+      <span id="totalFishCount">총 235종 등록</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
